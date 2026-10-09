@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { ScenarioDefinition } from './game/scenario/loader';
 import type { GameState } from './game/state/gameState';
 import { getOfficialScenarios, loadScenario } from './game/scenario/loader';
@@ -13,16 +13,15 @@ type Screen = 'menu' | 'playing' | 'victory' | 'defeat';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('menu');
-  const [scenarios, setScenarios] = useState<ScenarioDefinition[]>([]);
+  // Loaded via lazy initializer: getOfficialScenarios() is a pure synchronous
+  // read of the bundled scenario catalog, so computing it during first render
+  // (instead of in a post-paint effect) avoids a wasted render cycle.
+  const [scenarios] = useState<ScenarioDefinition[]>(() => getOfficialScenarios());
   const [currentScenario, setCurrentScenario] = useState<ScenarioDefinition | null>(null);
   const [gameState, setGameState] = useState<GameState | null>(null);
   const [currentEvent, setCurrentEvent] = useState<PresentedEvent | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    setScenarios(getOfficialScenarios());
-  }, []);
 
   const startScenario = async (scenarioId: string) => {
     const scenario = loadScenario(scenarioId);
