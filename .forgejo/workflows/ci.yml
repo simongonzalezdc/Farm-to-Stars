@@ -1,13 +1,12 @@
-# Farm-to-Stars CI — honest minimal: install + build (tsc + vite) only.
-# Replaces the former `|| true` scaffold (lint+test could never fail).
-# NOT gated at HEAD 9f18233 (2026-10-08), both broken and tracked for repair:
-# - root lint: eslint 10 has no flat config at root (legacy .eslintrc.cjs;
-#   web/ has eslint.config.js, root does not) — "ESLint couldn't find an
-#   eslint.config.(js|mjs|cjs) file".
-# - root `npm test`: playwright default testDir collects web/tests vitest
-#   specs — "Cannot find package 'vitest'"; the web visual e2e lane needs
-#   `cd web && npm ci` first.
-# Widen the gate when either lane lands.
+# Farm-to-Stars CI — honest gates. Replaces the former `|| true` scaffold
+# (M-20261008-17); the root lint and test lanes broken at that HEAD were
+# repaired and widened here (M-20261008-18, 2026-10-09):
+# - root lint: eslint 10 flat config (eslint.config.js; legacy .eslintrc.cjs
+#   removed) — `npm run lint`.
+# - root test: `npm test` delegates to web/'s vitest suite (37 files / 413
+#   tests); web deps installed explicitly first.
+# - build: tsc + vite (unchanged gate).
+# test:visual stays out of CI (needs playwright browsers): `npm run test:visual`.
 on:
   push:
     branches: [main]
@@ -23,10 +22,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
+      - name: Install root dependencies
         run: |
           if [ -f package.json ]; then
             npm ci || npm install
           fi
+      - name: Lint (eslint flat config)
+        run: npm run lint
+      - name: Install web dependencies
+        run: |
+          cd web
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Test (web vitest suite)
+        run: npm test
       - name: Build (tsc + vite)
         run: npm run build
