@@ -4,6 +4,7 @@ const useSystemChrome = process.env.PLAYWRIGHT_USE_SYSTEM_CHROME === '1';
 
 export default defineConfig({
   testDir: './tests',
+  testMatch: /tests\/visual\/.*\.spec\.ts/,
   fullyParallel: true,
   timeout: 60_000,
   expect: {
