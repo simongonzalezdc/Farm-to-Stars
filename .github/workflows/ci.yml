@@ -1,0 +1,32 @@
+# Farm-to-Stars CI — honest minimal: install + build (tsc + vite) only.
+# Replaces the former `|| true` scaffold (lint+test could never fail).
+# NOT gated at HEAD 9f18233 (2026-10-08), both broken and tracked for repair:
+# - root lint: eslint 10 has no flat config at root (legacy .eslintrc.cjs;
+#   web/ has eslint.config.js, root does not) — "ESLint couldn't find an
+#   eslint.config.(js|mjs|cjs) file".
+# - root `npm test`: playwright default testDir collects web/tests vitest
+#   specs — "Cannot find package 'vitest'"; the web visual e2e lane needs
+#   `cd web && npm ci` first.
+# Widen the gate when either lane lands.
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: docker
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: |
+          if [ -f package.json ]; then
+            npm ci || npm install
+          fi
+      - name: Build (tsc + vite)
+        run: npm run build
