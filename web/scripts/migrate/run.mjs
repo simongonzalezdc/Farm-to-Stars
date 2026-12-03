@@ -1,63 +1,129 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { migrateSave } from '../../src/migrations';
+import { register } from 'node:module';
+register('./ts-loader.mjs', import.meta.url);
+const { migrateSave } = await import('../../src/migrations.ts');
+const { CURRENT_SCHEMA_VERSION } = await import('../../src/types.ts');
+
+const SCRIPT_DIR = fileURLToPath(new URL('.', import.meta.url));
+const FIXTURE_DIR = resolve(SCRIPT_DIR, '__fixtures__');
+const RESOURCE_TABLE = loadResourceTable();
 
 async function main() {
-  const { args, positional } = parseArgs(process.argv.slice(2));
-  if (args.has('help') || args.has('h')) {
-    printHelp();
-    return;
-  }
+  const { options, positional, errors } = parseArgs(process.argv.slice(2));
 
-  const inputPath = args.get('input') ?? positional[0];
-  const outputPath = args.get('output') ?? positional[1];
-
-  const raw = await readInput(inputPath);
-  const resourceTable = loadResourceTable();
-  const migrated = migrateSave(raw, resourceTable);
-  if (!migrated) {
-    console.error('Failed to migrate save payload.');
+  if (errors.length > 0) {
+    for (const message of errors) {
+      console.error(message);
+    }
     process.exitCode = 1;
     return;
   }
 
-  const serialized = JSON.stringify(migrated, null, 2);
-  if (outputPath) {
-    writeFileSync(resolve(process.cwd(), outputPath), serialized, 'utf-8');
-    console.info(`Migrated save written to ${outputPath}`);
-  } else {
-    process.stdout.write(`${serialized}\n`);
+  if (options.help) {
+    printHelp();
+    return;
+  }
+
+  if (options.from && (options.input || options.output || positional.length > 0)) {
+    console.error('`--from` cannot be combined with input/output arguments.');
+    process.exitCode = 1;
+    return;
+  }
+
+  if (options.from) {
+    await migrateFixtures(options.from);
+    return;
+  }
+
+  const inputPath = options.input ?? positional[0];
+  const outputPath = options.output ?? positional[1];
+
+  try {
+    const raw = await readInput(inputPath);
+    const migrated = migrateSave(raw, RESOURCE_TABLE);
+    if (!migrated) {
+      console.error('Failed to migrate save payload.');
+      process.exitCode = 1;
+      return;
+    }
+
+    const serialized = JSON.stringify(migrated, null, 2);
+    if (outputPath) {
+      const resolved = resolve(process.cwd(), outputPath);
+      writeFileSync(resolved, serialized, 'utf-8');
+      console.info(`Migrated save written to ${outputPath}`);
+    } else {
+      process.stdout.write(`${serialized}\n`);
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
   }
 }
 
-function parseArgs(tokens) {
-  const args = new Map();
-  const positional = [];
-  for (let i = 0; i < tokens.length; i += 1) {
-    const token = tokens[i];
-    if (token.startsWith('--')) {
-      const key = token.slice(2);
-      const value = tokens[i + 1] && !tokens[i + 1].startsWith('--') ? tokens[++i] : 'true';
-      args.set(key, value);
-    } else {
-      positional.push(token);
+async function migrateFixtures(versionToken) {
+  const normalized = normalizeVersion(versionToken);
+  if (!normalized) {
+    console.error(`Invalid version token: ${versionToken}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const files = readdirSync(FIXTURE_DIR).filter(
+    (file) => file.startsWith(`v${normalized}-`) && file.endsWith('.json')
+  );
+
+  if (files.length === 0) {
+    console.error(`No fixtures found for schema version v${normalized}.`);
+    process.exitCode = 1;
+    return;
+  }
+
+  let failures = 0;
+  for (const file of files) {
+    try {
+      const sourcePath = resolve(FIXTURE_DIR, file);
+      const raw = JSON.parse(readFileSync(sourcePath, 'utf-8'));
+      const migrated = migrateSave(raw, RESOURCE_TABLE);
+      if (!migrated) {
+        throw new Error('Migration returned null');
+      }
+
+      const suffix = file.slice(`v${normalized}-`.length).replace(/\.json$/, '');
+      const targetName = `v${CURRENT_SCHEMA_VERSION}-from-v${normalized}-${suffix}.json`;
+      const targetPath = resolve(FIXTURE_DIR, targetName);
+      writeFileSync(targetPath, JSON.stringify(migrated, null, 2), 'utf-8');
+      console.info(`[migrate] ${file} -> ${targetName}`);
+    } catch (error) {
+      failures += 1;
+      console.error(`[migrate] ${file} failed: ${error.message}`);
     }
   }
-  return { args, positional };
+
+  if (failures > 0) {
+    process.exitCode = 1;
+  }
 }
 
-function printHelp() {
-  console.log('Usage: npm run migrate -- [--input path] [--output path]\n');
-  console.log('Reads a legacy save from --input (or stdin) and writes a schema v6 save to --output (or stdout).');
+function normalizeVersion(token) {
+  const trimmed = token.trim();
+  const match = /^v?(\d+)$/.exec(trimmed);
+  if (!match) {
+    return null;
+  }
+  return match[1];
 }
 
 async function readInput(inputPath) {
   if (inputPath) {
-    const text = readFileSync(resolve(process.cwd(), inputPath), 'utf-8');
+    const resolved = resolve(process.cwd(), inputPath);
+    const text = readFileSync(resolved, 'utf-8');
     return JSON.parse(text);
   }
+
   const chunks = [];
   for await (const chunk of process.stdin) {
     chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
@@ -68,10 +134,65 @@ async function readInput(inputPath) {
   return JSON.parse(Buffer.concat(chunks).toString('utf-8'));
 }
 
+function parseArgs(tokens) {
+  const options = {};
+  const positional = [];
+  const errors = [];
+
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    if (token === '--help' || token === '-h') {
+      options.help = true;
+      continue;
+    }
+
+    if (token.startsWith('--')) {
+      const key = token.slice(2);
+      const next = tokens[i + 1];
+      if (!next || next.startsWith('--')) {
+        errors.push(`Missing value for --${key}`);
+        continue;
+      }
+
+      switch (key) {
+        case 'input':
+          options.input = next;
+          break;
+        case 'output':
+          options.output = next;
+          break;
+        case 'from':
+          options.from = next;
+          break;
+        default:
+          errors.push(`Unknown option --${key}`);
+          break;
+      }
+      i += 1;
+    } else {
+      positional.push(token);
+    }
+  }
+
+  return { options, positional, errors };
+}
+
+function printHelp() {
+  console.log(
+    `Usage:\n  npm run migrate -- --from <schemaVersion>\n  npm run migrate -- --input <path> [--output <path>]\n`
+  );
+  console.log('Options:');
+  console.log('  --from <schemaVersion>  Run migrations against fixtures for the given version.');
+  console.log('  --input <path>          Read legacy save data from a file.');
+  console.log('  --output <path>         Write migrated save data to a file instead of stdout.');
+  console.log('  --help, -h              Show this message.');
+  console.log('\nWithout --input the CLI reads JSON from stdin.');
+}
+
 function loadResourceTable() {
-  const base = fileURLToPath(new URL('.', import.meta.url));
-  const resourcePath = resolve(base, '../../src/data/resources.json');
-  return JSON.parse(readFileSync(resourcePath, 'utf-8'));
+  const resourcePath = resolve(SCRIPT_DIR, '../../src/data/resources.json');
+  const contents = readFileSync(resourcePath, 'utf-8');
+  return JSON.parse(contents);
 }
 
 await main();

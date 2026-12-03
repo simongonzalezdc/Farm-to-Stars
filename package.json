@@ -8,10 +8,10 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext ts,tsx",
-    "lint:fix": "eslint . --ext ts,tsx --fix",
-    "test": "playwright test",
-    "test:visual": "playwright test --grep visual"
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "test": "npm --prefix web test",
+    "test:visual": "npm --prefix web run test:visual"
   },
   "dependencies": {
     "react": "^19.2.7",

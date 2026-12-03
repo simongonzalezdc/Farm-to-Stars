@@ -114,7 +114,16 @@ export function createDecisionEngine(ai: AIProvider): DecisionEngine {
       newState = {
         ...newState,
         week: newState.week + 1,
+        updatedAt: new Date().toISOString(),
+        unlockedBuildings: addGoals('building', state.unlockedBuildings),
+        unlockedTechnologies: addGoals('research', state.unlockedTechnologies),
       };
+
+      function addGoals(type: 'building' | 'research', existing: string[]) {
+        const earned = scenario.victory.filter(goal => goal.type === type && goal.phase === state.phase &&
+          typeof goal.target === 'string' && outcome.unlocks?.includes(goal.target));
+        return [...new Set([...existing, ...earned.map(goal => String(goal.target))])];
+      }
       
       // Check for phase advancement
       const advancement = canAdvancePhase(newState);

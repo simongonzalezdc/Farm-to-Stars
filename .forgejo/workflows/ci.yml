@@ -7,20 +7,16 @@ jobs:
     runs-on: docker
     steps:
       - uses: actions/checkout@v4
-      - name: Debug info
-        run: echo "CI started" && pwd && ls -la
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Install dependencies
         run: |
-          if [ -f package.json ]; then
-            npm ci || npm install
-          fi
+          npm ci
+          npm ci --prefix web --legacy-peer-deps
       - name: Lint
         run: |
-          if [ -f package.json ]; then
-            npx --no eslint . || true
-          fi
+          npm run lint
+          npm run lint --prefix web
       - name: Test
-        run: |
-          if [ -f package.json ]; then
-            npm test || true
-          fi
+        run: npm test

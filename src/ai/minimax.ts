@@ -100,7 +100,9 @@ export class MinimaxProvider implements AIProvider {
       phase: context.phase,
       week: context.week,
       resources: context.resources,
-    }, null, 2) + '\n\nRespond with JSON: { "narrative": string, "resourceChanges": { resource: number }, "populationChange": number, "nextEvent": string? }';
+      population: context.population,
+      goals: context.scenario.victory,
+    }, null, 2) + '\n\nRespond with JSON: { "narrative": string, "resourceChanges": { resource: number }, "populationChange": number, "unlocks": [completed goal identifiers], "advancePhase": boolean, "nextEvent": string? }';
   }
 
   private buildNarrativePrompt(context: GameContext): string {
