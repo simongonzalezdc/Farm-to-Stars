@@ -1482,7 +1482,7 @@ class IsoScene extends Phaser.Scene {
         playtestStatusEl.textContent = 'Telemetry opt-in required before exporting.';
       } else {
         playtestStatusEl.textContent =
-          'Township export disabled in this build. Opt into telemetry to capture perf logs.';
+          'Township preview: reload with ?feature.exportTownship=true and opt into telemetry to export.';
       }
       return;
     }
@@ -1492,7 +1492,7 @@ class IsoScene extends Phaser.Scene {
       exportTownshipButton?.setAttribute('disabled', 'true');
       const events = peekPlaytestEvents();
       const perf = (snapshot ?? this.telemetry.snapshot(this.state)).performance;
-      playtestStatusEl.textContent = `Opted in • ${perf.sampleCount} perf samples • ${events.length} buffered events • Township export unavailable.`;
+      playtestStatusEl.textContent = `Opted in • ${perf.sampleCount} perf samples • ${events.length} buffered events • Reload with ?feature.exportTownship=true to preview Township export.`;
       return;
     }
 
