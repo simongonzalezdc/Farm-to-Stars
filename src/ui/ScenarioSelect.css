@@ -11,14 +11,11 @@
 
 .header h1 {
   font-size: 2.5rem;
-  background: linear-gradient(90deg, #f4d03f, #85c1e9, #f39c12);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #f4d03f;
 }
 
 .header p {
-  color: #888;
+  color: #aeb8c9;
   font-size: 1.1rem;
 }
 
@@ -29,7 +26,7 @@
 }
 
 .scenario-card {
-  background: rgba(255, 255, 255, 0.05);
+  background-color: #1e2742;
   border: 2px solid var(--civ-color, #666);
   border-radius: 12px;
   padding: 1.5rem;
@@ -40,7 +37,7 @@
 }
 
 .scenario-card:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background-color: #273356;
   transform: translateY(-4px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
@@ -67,7 +64,7 @@
 }
 
 .description {
-  color: #aaa;
+  color: #c2ccd9;
   font-size: 0.9rem;
   line-height: 1.5;
   margin-bottom: 1rem;
@@ -78,7 +75,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   font-size: 0.85rem;
-  color: #888;
+  color: #aeb8c9;
   margin-bottom: 0.75rem;
 }
 
@@ -89,16 +86,16 @@
 }
 
 .tag {
-  background: rgba(255, 255, 255, 0.1);
+  background-color: #2a3659;
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #ccc;
+  color: #e0e7f1;
 }
 
 .footer {
   text-align: center;
   margin-top: 2rem;
-  color: #666;
+  color: #aeb8c9;
 }
