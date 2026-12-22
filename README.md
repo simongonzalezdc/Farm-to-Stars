@@ -58,49 +58,15 @@ In the `web/` game, append `?feature.exportTownship=true` to the game URL and re
 
 ## 🚀 Quick Start
 
-### Prerequisites
-- Node.js 24
-- npm >= 8
-
-### Installation
+**Play now** — one line, with [Node.js](https://nodejs.org) 24 installed (20.19+ works) and nothing else: no clone, no install, no build.
 
 ```bash
-# Clone the repository
-git clone https://github.com/simongonzalezdc/Farm-to-Stars.git
-cd Farm-to-Stars
-
-# Install dependencies
-cd web
-npm ci --legacy-peer-deps
-
-# Start development server
-npm run dev
+curl -fsSL https://raw.githubusercontent.com/simongonzalezdc/Farm-to-Stars/main/play.sh | bash
 ```
 
-Visit `http://localhost:5173` to play!
+The line fetches `play.sh`, which asks once which game to play — `web` (the browser PWA, the default) or `pivot` (the React game at the repository root) — then installs, builds and serves that game itself under `~/.local/share/farm-to-stars` and opens `http://localhost:4173`. Stop it with `Ctrl+C`. Run the same line again to play the latest `main`; it skips the build when that commit is already built. `--game`, `--ref <branch|tag|commit>`, `--port <n>` and `--no-open` skip the question or change the defaults (`./play.sh --help` from a checkout).
 
-The separate Pivot game runs from the repository root: `npm ci` then `npm run dev`. It works without a MiniMax key in offline demo mode. A new game replaces the previous save; use **Resume saved game** to continue instead.
-
-### Available Scripts (`web/`)
-
-```bash
-# Development
-npm run dev              # Start dev server with hot reload
-npm run build            # Build for production
-npm run preview          # Preview production build
-
-# Testing
-npm run test             # Run unit tests (Vitest)
-npm run test:visual      # Run E2E tests (Playwright)
-
-# Code Quality
-npm run lint             # Run ESLint
-npm run lint:fix         # Fix ESLint issues
-
-# Data & Migrations
-npm run migrate -- --help # Show file, stdin and fixture migration options
-
-```
+The web game is an installable PWA: once it is open, the in-game **Install App** button (or the browser's own Install command) adds it to your home screen, and it keeps working offline. Pivot works without a MiniMax key in offline demo mode. A new game replaces the previous save; use **Resume saved game** to continue instead.
 
 ## 📁 Project Structure
 
@@ -148,7 +114,7 @@ Farm-to-Stars/
 1. **Tactile Build & Farm** — Crisp pixel-iso feedback, satisfying interactions
 2. **Gentle Strategy** — Meaningful choices without overwhelming complexity
 3. **Short Sessions, Long Tail** — Daily goals with long-term progression
-4. **Browser-First** — No install required, PWA for offline play
+4. **Browser-First** — One line plays it in the browser ([Quick Start](#-quick-start)); installable PWA for offline play
 5. **Deterministic Simulation** — Consistent, predictable systems
 
 ## 🌍 Civilizations
@@ -200,7 +166,7 @@ npm run test:visual -- --update-snapshots
 ## 🌐 PWA Features
 
 - **Offline Play** — Service worker caching for full offline capability
-- **Installable** — Add to home screen on mobile/desktop
+- **Installable** — Served by the one-liner in [Quick Start](#-quick-start); **Install App** in the game (or the browser's Install command) adds it to the home screen on mobile/desktop
 - **Auto-Update** — Seamless updates without user intervention
 - **Responsive** — Scales from mobile to 4K displays
 
@@ -223,6 +189,45 @@ Key documents:
 ## 🤝 Contributing
 
 Contributions welcome! Please see [CONTRIBUTING_FOR_AGENT.md](Docs/CONTRIBUTING_FOR_AGENT.md) for development workflow.
+
+### Development setup (the hand steps `play.sh` does for you)
+
+Prerequisites: Node.js 24 and npm >= 8.
+
+```bash
+# Clone the repository
+git clone https://github.com/simongonzalezdc/Farm-to-Stars.git
+cd Farm-to-Stars
+
+# Web game (PWA): install dependencies, then the dev server on http://localhost:5173
+cd web
+npm ci --legacy-peer-deps
+npm run dev
+```
+
+`web/` still needs `--legacy-peer-deps`: `eslint-plugin-react-hooks` 4.6 asks for eslint 8 or older while `web/` uses eslint 10 (the root already uses 7.x; bumping it is a known follow-up).
+
+The separate Pivot game runs from the repository root instead: `npm ci` then `npm run dev` (its dev server also answers on the LAN).
+
+### Available Scripts (`web/`)
+
+```bash
+# Development
+npm run dev              # Start dev server with hot reload
+npm run build            # Build for production
+npm run preview          # Preview production build
+
+# Testing
+npm run test             # Run unit tests (Vitest)
+npm run test:visual      # Run E2E tests (Playwright)
+
+# Code Quality
+npm run lint             # Run ESLint
+npm run lint:fix         # Fix ESLint issues
+
+# Data & Migrations
+npm run migrate -- --help # Show file, stdin and fixture migration options
+```
 
 **Before submitting PRs:**
 1. Run `npm run lint` and fix any issues
