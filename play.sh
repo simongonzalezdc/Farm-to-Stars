@@ -63,9 +63,11 @@ if [ -z "$GAME" ]; then
   answer=""
   question="Which game do you want to play? [web/pivot] (default: web): "
   if [ -t 0 ]; then
-    read -r -p "$question" answer || true
+    printf '%s' "$question" >&2
+    read -r answer || true
   elif exec 3</dev/tty 2>/dev/null; then      # piped form: stdin carries this script, ask the terminal
-    read -r -t 120 -u 3 -p "$question" answer || true
+    printf '%s' "$question" > /dev/tty          # (read -p shows nothing when it reads from a fd other than stdin)
+    read -r -t 120 -u 3 answer || true
     exec 3<&-
   fi
   GAME="$(lower "$answer")"
@@ -132,6 +134,8 @@ open_url() {
     *)      echo "  (open the Play URL in your browser)" ;;
   esac
 }
+# invoked by the trap set before the server starts
+# shellcheck disable=SC2329
 stop_server() {
   trap '' INT TERM HUP
   set +e
