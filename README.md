@@ -66,7 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/simongonzalezdc/Farm-to-Stars/main/
 
 The line fetches `play.sh`, which asks once which game to play — `web` (the browser PWA, the default) or `pivot` (the React game at the repository root) — then installs, builds and serves that game itself under `~/.local/share/farm-to-stars` and opens `http://localhost:4173`. Stop it with `Ctrl+C`. Run the same line again to play the latest `main`; it skips the build when that commit is already built. `--game`, `--ref <branch|tag|commit>`, `--port <n>` and `--no-open` skip the question or change the defaults (`./play.sh --help` from a checkout).
 
-The web game is an installable PWA: once it is open, the in-game **Install App** button (or the browser's own Install command) adds it to your home screen, and it keeps working offline. Pivot works without a MiniMax key in offline demo mode. A new game replaces the previous save; use **Resume saved game** to continue instead.
+The web game is an installable PWA: once it is open, the in-game **Install App** button (or the browser's own Install command) adds it to your home screen. Pivot works without a MiniMax key in offline demo mode. A new game replaces the previous save; use **Resume saved game** to continue instead.
 
 ## 📁 Project Structure
 
