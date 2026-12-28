@@ -9,7 +9,7 @@ Use this repository as a reference for browser-based farming and city-building s
 ## Important Paths
 
 - `README.md`: project overview and verification commands.
-- `LICENSE`: MIT license.
+- `LICENSE`: Apache License 2.0 (Copyright 2026 Kyanite Labs).
 - `src/`: root strategy prototype.
 - `web/src/`: main web game implementation.
 - `web/src/data/`: homestead data tables.
