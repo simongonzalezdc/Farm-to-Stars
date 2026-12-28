@@ -3,7 +3,8 @@
 # repaired and widened here (M-20261008-18, 2026-10-09):
 # - root lint: eslint 10 flat config (eslint.config.js; legacy .eslintrc.cjs
 #   removed) — `npm run lint`.
-# - root test: `npm test` delegates to web/'s vitest suite (37 files / 413
+# - web lint: `npm run lint --prefix web` (web/ has its own eslint config).
+# - root test: `npm test` delegates to web/'s vitest suite (38 files / 421
 #   tests); web deps installed explicitly first.
 # - build: tsc + vite (unchanged gate).
 # test:visual stays out of CI (needs playwright browsers): `npm run test:visual`.
@@ -33,6 +34,8 @@ jobs:
         run: |
           cd web
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Lint (web)
+        run: npm run lint --prefix web
       - name: Test (web vitest suite)
         run: npm test
       - name: Build (tsc + vite)

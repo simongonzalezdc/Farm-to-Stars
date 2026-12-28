@@ -6,9 +6,9 @@
 
 A cozy farming and city-building browser game that takes players on an epic journey from a humble homestead to interstellar civilization. Built as a **2.5D pixel-isometric PWA** with crisp pixel art, strategic depth, and seamless offline play.
 
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](https://github.com/Pastorsimon1798/Farm-to-Stars)
+[![Tests](https://github.com/simongonzalezdc/Farm-to-Stars/actions/workflows/web-ci.yml/badge.svg)](https://github.com/simongonzalezdc/Farm-to-Stars/actions/workflows/web-ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-96%25-blue)](https://github.com/Pastorsimon1798/Farm-to-Stars)
+[![TypeScript](https://img.shields.io/badge/TypeScript-96%25-blue)](https://github.com/simongonzalezdc/Farm-to-Stars)
 
 ## 🎮 About
 
@@ -37,6 +37,8 @@ Farm to Stars blends **Stardew Valley**-style farming, **SimCity** district mana
 - **Day/Night Cycle** — 13-minute days with stamina management
 
 ### Township Phase (In Development)
+
+In the `web/` game, append `?feature.exportTownship=true` to the game URL and reload. Enable playtest telemetry to unlock the Township export button. Without the flag, export stays hidden.
 - **District Simulation** — Zone-based city building with automatic growth
 - **Utilities Management** — Power, water, safety, education coverage systems
 - **Population Dynamics** — Happiness metrics, demand curves (RCI)
@@ -46,7 +48,7 @@ Farm to Stars blends **Stardew Valley**-style farming, **SimCity** district mana
 
 ## 🛠️ Tech Stack
 
-- **Game Engine:** Phaser 3 (pixel-art mode, 96×48 isometric tiles)
+- **Game Engine:** Phaser 4 (pixel-art mode, 160×80 isometric tiles)
 - **Language:** TypeScript (strict mode)
 - **Build Tool:** Vite
 - **Audio:** Howler.js (SFX) + Tone.js (adaptive music)
@@ -57,22 +59,19 @@ Farm to Stars blends **Stardew Valley**-style farming, **SimCity** district mana
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js >= 20.x LTS
+- Node.js 24
 - npm >= 8
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/Pastorsimon1798/Farm-to-Stars.git
+git clone https://github.com/simongonzalezdc/Farm-to-Stars.git
 cd Farm-to-Stars
 
 # Install dependencies
 cd web
-npm install
-
-# Validate data files
-npm run validate:data
+npm ci --legacy-peer-deps
 
 # Start development server
 npm run dev
@@ -80,7 +79,9 @@ npm run dev
 
 Visit `http://localhost:5173` to play!
 
-### Available Scripts
+The separate Pivot game runs from the repository root: `npm ci` then `npm run dev`. It works without a MiniMax key in offline demo mode. A new game replaces the previous save; use **Resume saved game** to continue instead.
+
+### Available Scripts (`web/`)
 
 ```bash
 # Development
@@ -90,21 +91,15 @@ npm run preview          # Preview production build
 
 # Testing
 npm run test             # Run unit tests (Vitest)
-npm run test:watch       # Run tests in watch mode
 npm run test:visual      # Run E2E tests (Playwright)
 
 # Code Quality
 npm run lint             # Run ESLint
 npm run lint:fix         # Fix ESLint issues
-npm run format           # Check Prettier formatting
-npm run format:fix       # Fix formatting
 
 # Data & Migrations
-npm run validate:data    # Validate JSON data against schemas
-npm run migrate          # Run save migration scripts
+npm run migrate -- --help # Show file, stdin and fixture migration options
 
-# Profiling
-npm run profile:homestead # Profile Homestead performance
 ```
 
 ## 📁 Project Structure
@@ -169,17 +164,17 @@ Choose from 5 unique civilizations, each with distinct bonuses and cultural aest
 ## 🧪 Testing
 
 ```bash
-# Run all unit tests
+# From web/: run all unit tests
 npm run test
 
 # Run tests in watch mode
-npm run test:watch
+npm exec vitest
 
 # Run E2E tests
 npm run test:visual
 
 # Update visual snapshots
-npm run test:visual:update
+npm run test:visual -- --update-snapshots
 ```
 
 **Test Coverage:**
@@ -232,8 +227,7 @@ Contributions welcome! Please see [CONTRIBUTING_FOR_AGENT.md](Docs/CONTRIBUTING_
 **Before submitting PRs:**
 1. Run `npm run lint` and fix any issues
 2. Run `npm run test` and ensure all tests pass
-3. Run `npm run validate:data` to verify data integrity
-4. Follow conventional commit format (`feat:`, `fix:`, etc.)
+3. Follow conventional commit format (`feat:`, `fix:`, etc.)
 
 ## 🗺️ Roadmap
 
@@ -273,7 +267,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 ## 🙏 Acknowledgements
 
 Built with:
-- [Phaser 3](https://phaser.io/) — Game engine
+- [Phaser 4](https://phaser.io/) — Game engine
 - [Vite](https://vitejs.dev/) — Build tool
 - [Howler.js](https://howlerjs.com/) — Audio library
 - [Tone.js](https://tonejs.github.io/) — Music system
@@ -283,9 +277,9 @@ Assets use CC0/CC-BY licenses only. See [CREDITS.md](Docs/CREDITS.md) for attrib
 
 ## 📬 Contact
 
-- **Maintainer:** Pastorsimon1798
-- **Repository:** [github.com/Pastorsimon1798/Farm-to-Stars](https://github.com/Pastorsimon1798/Farm-to-Stars)
-- **Issues:** [GitHub Issues](https://github.com/Pastorsimon1798/Farm-to-Stars/issues)
+- **Maintainer:** simongonzalezdc
+- **Repository:** [github.com/simongonzalezdc/Farm-to-Stars](https://github.com/simongonzalezdc/Farm-to-Stars)
+- **Issues:** [GitHub Issues](https://github.com/simongonzalezdc/Farm-to-Stars/issues)
 
 ---
 

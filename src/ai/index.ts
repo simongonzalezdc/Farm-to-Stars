@@ -1,4 +1,5 @@
-import { getMinimaxApiKey, STORAGE_KEY } from './key';
+import { getMinimaxApiKey } from './key';
+import { demoProvider } from './demo';
 import { createAIProvider } from './minimax';
 import type { AIProvider } from './types';
 
@@ -31,12 +32,6 @@ export { getMinimaxApiKey, STORAGE_KEY } from './key';
  */
 export function createConfiguredAIProvider(): AIProvider {
   const apiKey = getMinimaxApiKey();
-  if (!apiKey) {
-    throw new Error(
-      `AI features are disabled: no MiniMax API key configured. ` +
-      `Supply your own key at runtime via localStorage "${STORAGE_KEY}" ` +
-      `(keys are never bundled into this app).`,
-    );
-  }
+  if (!apiKey) return demoProvider;
   return createAIProvider({ type: 'minimax', apiKey });
 }
