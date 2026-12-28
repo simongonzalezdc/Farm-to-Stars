@@ -6,9 +6,9 @@
 
 A cozy farming and city-building browser game that takes players on an epic journey from a humble homestead to interstellar civilization. Built as a **2.5D pixel-isometric PWA** with crisp pixel art, strategic depth, and seamless offline play.
 
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](https://github.com/Pastorsimon1798/Farm-to-Stars)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-96%25-blue)](https://github.com/Pastorsimon1798/Farm-to-Stars)
+[![Tests](https://github.com/simongonzalezdc/Farm-to-Stars/actions/workflows/web-ci.yml/badge.svg)](https://github.com/simongonzalezdc/Farm-to-Stars/actions/workflows/web-ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-96%25-blue)](https://github.com/simongonzalezdc/Farm-to-Stars)
 
 ## 🎮 About
 
@@ -37,6 +37,8 @@ Farm to Stars blends **Stardew Valley**-style farming, **SimCity** district mana
 - **Day/Night Cycle** — 13-minute days with stamina management
 
 ### Township Phase (In Development)
+
+In the `web/` game, append `?feature.exportTownship=true` to the game URL and reload. Enable playtest telemetry to unlock the Township export button. Without the flag, export stays hidden.
 - **District Simulation** — Zone-based city building with automatic growth
 - **Utilities Management** — Power, water, safety, education coverage systems
 - **Population Dynamics** — Happiness metrics, demand curves (RCI)
@@ -46,7 +48,7 @@ Farm to Stars blends **Stardew Valley**-style farming, **SimCity** district mana
 
 ## 🛠️ Tech Stack
 
-- **Game Engine:** Phaser 3 (pixel-art mode, 96×48 isometric tiles)
+- **Game Engine:** Phaser 4 (pixel-art mode, 160×80 isometric tiles)
 - **Language:** TypeScript (strict mode)
 - **Build Tool:** Vite
 - **Audio:** Howler.js (SFX) + Tone.js (adaptive music)
@@ -56,56 +58,15 @@ Farm to Stars blends **Stardew Valley**-style farming, **SimCity** district mana
 
 ## 🚀 Quick Start
 
-### Prerequisites
-- Node.js >= 20.x LTS
-- npm >= 8
-
-### Installation
+**Play now** — one line, with [Node.js](https://nodejs.org) 24 installed (20.19+ works) and nothing else: no clone, no install, no build.
 
 ```bash
-# Clone the repository
-git clone https://github.com/Pastorsimon1798/Farm-to-Stars.git
-cd Farm-to-Stars
-
-# Install dependencies
-cd web
-npm install
-
-# Validate data files
-npm run validate:data
-
-# Start development server
-npm run dev
+curl -fsSL https://raw.githubusercontent.com/simongonzalezdc/Farm-to-Stars/main/play.sh | bash
 ```
 
-Visit `http://localhost:5173` to play!
+The line fetches `play.sh`, which asks once which game to play — `web` (the browser PWA, the default) or `pivot` (the React game at the repository root) — then installs, builds and serves that game itself under `~/.local/share/farm-to-stars` and opens `http://localhost:4173`. Stop it with `Ctrl+C`. Run the same line again to play the latest `main`; it skips the build when that commit is already built. `--game`, `--ref <branch|tag|commit>`, `--port <n>` and `--no-open` skip the question or change the defaults (`./play.sh --help` from a checkout).
 
-### Available Scripts
-
-```bash
-# Development
-npm run dev              # Start dev server with hot reload
-npm run build            # Build for production
-npm run preview          # Preview production build
-
-# Testing
-npm run test             # Run unit tests (Vitest)
-npm run test:watch       # Run tests in watch mode
-npm run test:visual      # Run E2E tests (Playwright)
-
-# Code Quality
-npm run lint             # Run ESLint
-npm run lint:fix         # Fix ESLint issues
-npm run format           # Check Prettier formatting
-npm run format:fix       # Fix formatting
-
-# Data & Migrations
-npm run validate:data    # Validate JSON data against schemas
-npm run migrate          # Run save migration scripts
-
-# Profiling
-npm run profile:homestead # Profile Homestead performance
-```
+The web game is an installable PWA: once it is open, the in-game **Install App** button (or the browser's own Install command) adds it to your home screen. Pivot works without a MiniMax key in offline demo mode. A new game replaces the previous save; use **Resume saved game** to continue instead.
 
 ## 📁 Project Structure
 
@@ -153,7 +114,7 @@ Farm-to-Stars/
 1. **Tactile Build & Farm** — Crisp pixel-iso feedback, satisfying interactions
 2. **Gentle Strategy** — Meaningful choices without overwhelming complexity
 3. **Short Sessions, Long Tail** — Daily goals with long-term progression
-4. **Browser-First** — No install required, PWA for offline play
+4. **Browser-First** — One line plays it in the browser ([Quick Start](#-quick-start)); installable PWA for offline play
 5. **Deterministic Simulation** — Consistent, predictable systems
 
 ## 🌍 Civilizations
@@ -169,17 +130,17 @@ Choose from 5 unique civilizations, each with distinct bonuses and cultural aest
 ## 🧪 Testing
 
 ```bash
-# Run all unit tests
+# From web/: run all unit tests
 npm run test
 
 # Run tests in watch mode
-npm run test:watch
+npm exec vitest
 
 # Run E2E tests
 npm run test:visual
 
 # Update visual snapshots
-npm run test:visual:update
+npm run test:visual -- --update-snapshots
 ```
 
 **Test Coverage:**
@@ -205,7 +166,7 @@ npm run test:visual:update
 ## 🌐 PWA Features
 
 - **Offline Play** — Service worker caching for full offline capability
-- **Installable** — Add to home screen on mobile/desktop
+- **Installable** — Served by the one-liner in [Quick Start](#-quick-start); **Install App** in the game (or the browser's Install command) adds it to the home screen on mobile/desktop
 - **Auto-Update** — Seamless updates without user intervention
 - **Responsive** — Scales from mobile to 4K displays
 
@@ -229,11 +190,49 @@ Key documents:
 
 Contributions welcome! Please see [CONTRIBUTING_FOR_AGENT.md](Docs/CONTRIBUTING_FOR_AGENT.md) for development workflow.
 
+### Development setup (the hand steps `play.sh` does for you)
+
+Prerequisites: Node.js 24 and npm >= 8.
+
+```bash
+# Clone the repository
+git clone https://github.com/simongonzalezdc/Farm-to-Stars.git
+cd Farm-to-Stars
+
+# Web game (PWA): install dependencies, then the dev server on http://localhost:5173
+cd web
+npm ci
+npm run dev
+```
+
+`web/` installs with a plain `npm ci`: its `eslint-plugin-react-hooks` 7.x matches the eslint 10 it uses.
+
+The separate Pivot game runs from the repository root instead: `npm ci` then `npm run dev` (its dev server also answers on the LAN).
+
+### Available Scripts (`web/`)
+
+```bash
+# Development
+npm run dev              # Start dev server with hot reload
+npm run build            # Build for production
+npm run preview          # Preview production build
+
+# Testing
+npm run test             # Run unit tests (Vitest)
+npm run test:visual      # Run E2E tests (Playwright)
+
+# Code Quality
+npm run lint             # Run ESLint
+npm run lint:fix         # Fix ESLint issues
+
+# Data & Migrations
+npm run migrate -- --help # Show file, stdin and fixture migration options
+```
+
 **Before submitting PRs:**
 1. Run `npm run lint` and fix any issues
 2. Run `npm run test` and ensure all tests pass
-3. Run `npm run validate:data` to verify data integrity
-4. Follow conventional commit format (`feat:`, `fix:`, etc.)
+3. Follow conventional commit format (`feat:`, `fix:`, etc.)
 
 ## 🗺️ Roadmap
 
@@ -268,12 +267,12 @@ Contributions welcome! Please see [CONTRIBUTING_FOR_AGENT.md](Docs/CONTRIBUTING_
 
 ## 📜 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0 — see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgements
 
 Built with:
-- [Phaser 3](https://phaser.io/) — Game engine
+- [Phaser 4](https://phaser.io/) — Game engine
 - [Vite](https://vitejs.dev/) — Build tool
 - [Howler.js](https://howlerjs.com/) — Audio library
 - [Tone.js](https://tonejs.github.io/) — Music system
@@ -283,9 +282,9 @@ Assets use CC0/CC-BY licenses only. See [CREDITS.md](Docs/CREDITS.md) for attrib
 
 ## 📬 Contact
 
-- **Maintainer:** Pastorsimon1798
-- **Repository:** [github.com/Pastorsimon1798/Farm-to-Stars](https://github.com/Pastorsimon1798/Farm-to-Stars)
-- **Issues:** [GitHub Issues](https://github.com/Pastorsimon1798/Farm-to-Stars/issues)
+- **Maintainer:** simongonzalezdc
+- **Repository:** [github.com/simongonzalezdc/Farm-to-Stars](https://github.com/simongonzalezdc/Farm-to-Stars)
+- **Issues:** [GitHub Issues](https://github.com/simongonzalezdc/Farm-to-Stars/issues)
 
 ---
 

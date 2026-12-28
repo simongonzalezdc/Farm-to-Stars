@@ -1,5 +1,5 @@
 {
-  "name": "farm-to-stars-pivot",
+  "name": "farm-to-stars-web",
   "private": true,
   "version": "2.0.0-pivot",
   "type": "module",
@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "migrate": "node scripts/migrate/run.mjs",
     "lint": "eslint . --ext ts,tsx",
     "lint:fix": "eslint . --ext ts,tsx --fix",
     "test": "vitest run",
