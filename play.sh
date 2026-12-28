@@ -74,7 +74,7 @@ if [ -z "$GAME" ]; then
   [ -n "$GAME" ] || GAME="web"
 fi
 case "$GAME" in
-  web)   GAME_DIR="web"; NPM_FLAG="--legacy-peer-deps" ;;
+  web)   GAME_DIR="web"; NPM_FLAG="" ;;
   pivot) GAME_DIR="";    NPM_FLAG="" ;;
   *)     die "unknown game '$GAME': use web or pivot" ;;
 esac
@@ -117,9 +117,6 @@ else
   (cd "$DIR" && npm ci --no-audit --no-fund $NPM_FLAG) || die "npm ci failed for $GAME (see above)."
   say "Building $GAME (npm run build)"
   (cd "$DIR" && npm run build) || die "npm run build failed for $GAME (see above)."
-  if [ "$GAME" = web ]; then
-    say "web/ still needs --legacy-peer-deps: eslint-plugin-react-hooks 4.6 declares eslint 8 or older, web/ uses eslint 10"
-  fi
   printf '%s\n' "$SHA" > "$STAMP"
 fi
 VITE="$DIR/node_modules/.bin/vite"

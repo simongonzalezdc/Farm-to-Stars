@@ -201,11 +201,11 @@ cd Farm-to-Stars
 
 # Web game (PWA): install dependencies, then the dev server on http://localhost:5173
 cd web
-npm ci --legacy-peer-deps
+npm ci
 npm run dev
 ```
 
-`web/` still needs `--legacy-peer-deps`: `eslint-plugin-react-hooks` 4.6 asks for eslint 8 or older while `web/` uses eslint 10 (the root already uses 7.x; bumping it is a known follow-up).
+`web/` installs with a plain `npm ci`: its `eslint-plugin-react-hooks` 7.x matches the eslint 10 it uses.
 
 The separate Pivot game runs from the repository root instead: `npm ci` then `npm run dev` (its dev server also answers on the LAN).
 
