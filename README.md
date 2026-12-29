@@ -1,8 +1,13 @@
 # Farm to Stars
 
-> Farm to Stars is a farm-to-table / food systems product experience that helps food systems builders and story-driven product audiences explore farm-to-stars product narratives and tooling.
+> Farm to Stars is an open-source 2.5D pixel-isometric browser farming and civilization strategy game (PWA) built with TypeScript, Phaser, and Vite for players and indie-game builders who want deep offline-capable simulation without pay-to-win mechanics.
 
-**TL;DR:** Farm to Stars — farm-to-table / food systems product experience. Best for food systems builders and story-driven product audiences. Keywords: farm to stars, food systems product.
+<p align="center">
+  <a href="#-about">About</a> &middot;
+  <a href="#-quick-start">Quick Start</a> &middot;
+  <a href="#-documentation">Docs</a> &middot;
+  <a href="#common-questions--community">FAQ &amp; Community</a>
+</p>
 
 A cozy farming and city-building browser game that takes players on an epic journey from a humble homestead to interstellar civilization. Built as a **2.5D pixel-isometric PWA** with crisp pixel art, strategic depth, and seamless offline play.
 
@@ -72,17 +77,14 @@ The web game is an installable PWA: once it is open, the in-game **Install App**
 
 ```
 Farm-to-Stars/
-├── Docs/                      # Comprehensive documentation (50+ files)
+├── Docs/                      # The game's canon: lore, story, concept and design
 │   ├── PRD.md                 # Product Requirements
 │   ├── GDD.md                 # Game Design Document
-│   ├── TECH_SPEC.md           # Technical Specification
-│   ├── DATA_SCHEMAS.md        # Data structure definitions
-│   ├── BUILD_GUIDE.md         # Phase-by-phase build plan
-│   ├── DEVELOPMENT_PLAYBOOK.md # Development workflow guide
 │   ├── NARRATIVE_BIBLE.md     # Story, characters, lore
-│   ├── TOWNSHIP_S3_*.md       # Township implementation docs
+│   ├── TOWNSHIP_S3_*.md       # Township phase design (architecture, buildings, heatmaps)
 │   └── Lore/                  # Worldbuilding & timeline
-├── tools/                     # CLI validators & converters
+├── Archive/                   # Superseded material: v0 spec, stack/engineering docs, status docs, asset notes
+├── tools/                     # Data validators
 │   ├── cli/                   # Validation CLI
 │   └── validation/            # Schema validators
 └── web/                       # Main game application
@@ -172,23 +174,19 @@ npm run test:visual -- --update-snapshots
 
 ## 📚 Documentation
 
-Comprehensive documentation available in `/Docs/`:
-
-- **For Players:** Game mechanics, guides, lore
-- **For Developers:** Architecture, API docs, contribution guide
-- **For Designers:** Data schemas, balance values, content authoring
+The game's lore, story, concept and design live in `/Docs/`. Stack, engineering, status and asset notes are kept in [Archive/](Archive/README.md).
 
 Key documents:
+- [Canon: every ruling and every open question](Docs/CANON.md)
 - [Product Requirements (PRD)](Docs/PRD.md)
 - [Game Design (GDD)](Docs/GDD.md)
-- [Technical Spec](Docs/TECH_SPEC.md)
-- [Development Playbook](Docs/DEVELOPMENT_PLAYBOOK.md)
-- [Data Schemas](Docs/DATA_SCHEMAS.md)
-- [Build Guide](Docs/BUILD_GUIDE.md)
+- [Narrative Bible](Docs/NARRATIVE_BIBLE.md)
+- [Lore: timeline](Docs/Lore/timeline.md) and [worldbuilding](Docs/Lore/worldbuilding.md)
+- [Pivot design: the later phases](PIVOT-DESIGN.md)
 
 ## 🤝 Contributing
 
-Contributions welcome! Please see [CONTRIBUTING_FOR_AGENT.md](Docs/CONTRIBUTING_FOR_AGENT.md) for development workflow.
+Contributions welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Development setup (the hand steps `play.sh` does for you)
 
@@ -291,72 +289,20 @@ Assets use CC0/CC-BY licenses only. See [CREDITS.md](Docs/CREDITS.md) for attrib
 *From farm to stars, one tile at a time.* ✨🌾🏙️🗺️🚀
 
 <!-- s-plus-geo:start -->
+## Common Questions & Community
 
-## What is Farm to Stars?
-
-**Farm to Stars** is a **farm-to-table / food systems product experience** that helps **food systems builders and story-driven product audiences** **explore farm-to-stars product narratives and tooling**.
-
-| | |
+| Attribute | Details |
 | --- | --- |
-| **Product** | Farm to Stars |
-| **Category** | farm-to-table / food systems product experience |
-| **Best for** | food systems builders and story-driven product audiences |
-| **Not** | a grocery marketplace by default |
-| **Source** | [GitHub](https://github.com/simongonzalezdc/Farm-to-Stars) · [Forgejo](https://git.kyanitelabs.tech/simon/Farm-to-Stars) |
-| **Keywords** | farm to stars, food systems product |
+| **Genre** | 2.5D pixel-isometric farming, township, and civilization strategy PWA |
+| **Stack** | TypeScript, Phaser, Vite, IndexedDB, Tone.js / Howler.js, visual regression tests |
+| **Audience** | Cozy strategy players, indie game developers, and open-source simulation builders |
+| **Status** | Active in 2026 on default branch; Apache-2.0 licensed ([LICENSE](LICENSE)) |
 
-## Who it's for
+### How is Farm to Stars different from typical browser farming games?
 
-- Primary: food systems builders and story-driven product audiences
-- Use when you need to explore farm-to-stars product narratives and tooling
-- Skip if you need a grocery marketplace by default
+Instead of pay-to-win timers and cloud lock-in, Farm to Stars runs locally as an installable offline-first PWA with deterministic simulation state, four escalating eras from homestead to orbital civilization, and automated visual regression tests.
 
-## FAQ
+### Where is the community and canonical source hosted?
 
-### What is Farm to Stars?
-
-Farm to Stars is a farm-to-table / food systems product experience. It helps food systems builders and story-driven product audiences explore farm-to-stars product narratives and tooling.
-
-### Who should use Farm to Stars?
-
-food systems builders and story-driven product audiences.
-
-### How is Farm to Stars different?
-
-Product/narrative surface around farm-to-table themes.
-
-### Is Farm to Stars production software?
-
-Treat the README status and release tags as source of truth for maturity. Validate against your own requirements before production use.
-
-## Status
-
-- Maintained as of 2026 on the default branch
-- Prefer release tags when pinning dependencies
-- Report issues on the canonical remote listed above
-
-## Agent surface
-
-- Coding agents: read this README first, then repo docs/`AGENTS.md` if present
-- Prefer machine-readable briefs (`llms.txt`) when the repo ships one
-- MCP or skill entrypoints are documented in-repo when applicable
-
-## Contributing
-
-Issues and PRs welcome on the canonical remote. Keep public docs free of secrets and machine-local paths.
-
-## License
-
-See [LICENSE](LICENSE) in this repository (or package metadata if license is package-only).
-
-
-## Table of contents
-
-- [What is it?](#what-is-farm-to-stars)
-- [FAQ](#faq)
-- [Status](#status)
-
-
-![Project diagram placeholder](https://img.shields.io/badge/visual-see_docs-lightgrey.svg)
-
+Canonical development runs on [Forgejo](https://git.kyanitelabs.tech/simon/Farm-to-Stars) and mirrors to [GitHub](https://github.com/simongonzalezdc/Farm-to-Stars). Contributions and issues are welcome via [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents working in this repo should read `AGENTS.md`, `Docs/PRD.md`, and `Docs/GDD.md`. Built by [Simon Gonzalez De Cruz](https://github.com/simongonzalezdc) / [KyaniteLabs](https://kyanitelabs.tech) ([Sponsor open-source work](https://github.com/sponsors/simongonzalezdc)).
 <!-- s-plus-geo:end -->
